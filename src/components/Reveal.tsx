@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -9,6 +9,8 @@ type RevealProps = {
   delay?: number;
   /** Re-hide when scrolled out of view. Defaults to reveal-once. */
   repeat?: boolean;
+  /** Extra inline styles, merged after the transition-delay. */
+  style?: CSSProperties;
 };
 
 /**
@@ -25,6 +27,7 @@ export function Reveal({
   className = "",
   delay = 0,
   repeat = false,
+  style,
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
@@ -62,7 +65,7 @@ export function Reveal({
       ref={ref}
       data-reveal=""
       className={`${visible ? "is-visible" : ""} ${className}`.trim()}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={{ ...(delay ? { transitionDelay: `${delay}ms` } : {}), ...style }}
     >
       {children}
     </Tag>

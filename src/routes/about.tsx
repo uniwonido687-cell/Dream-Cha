@@ -157,7 +157,13 @@ function AboutPage() {
               as="article"
               key={m.id}
               delay={(i % 2) * 100}
-              className="card-lift flex h-full flex-col rounded-sm border border-border p-8"
+              className="card-lift relative flex h-full flex-col overflow-hidden rounded-sm border border-border p-8"
+              style={{
+                backgroundImage: `linear-gradient(135deg, ${m.tone} 0%, transparent 55%), url(/members/stack/${m.id}.svg)`,
+                backgroundSize: "cover, cover",
+                backgroundPosition: "center, center",
+                backgroundRepeat: "no-repeat, no-repeat",
+              }}
             >
               <div className="flex items-start gap-6">
                 <Avatar
