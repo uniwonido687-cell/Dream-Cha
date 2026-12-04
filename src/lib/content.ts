@@ -180,7 +180,7 @@ export const team: Member[] = [
     id: "sato",
     initials: "S",
     tone: "oklch(0.62 0.12 340 / 0.28)",
-    name: { ja: "佐藤 結衣", en: "Yui Sato" },
+    name: { ja: "(土岐 星華) : Toki Seika", en: "(土岐 星華) : Toki Seika" },
     role: {
       ja: "デザインコミュニケーター / クリエイティブ通訳",
       en: "Design Communicator / Creative Translator",
